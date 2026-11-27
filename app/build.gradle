@@ -16,8 +16,8 @@ android {
         applicationId 'softm.android.policyfundfinder'
         minSdk 24
         targetSdk 36
-        versionCode 4
-        versionName '1.0.3'
+        versionCode 5
+        versionName '1.0.4'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
     signingConfigs {
@@ -40,6 +40,7 @@ android {
 
 dependencies {
     implementation 'com.github.softm:hannun-in-app-update-android:1.0.0'
+    implementation 'com.github.softm:hannun-in-app-review-android:1.0.0'
 }
 
 // 서명 설정 누락 시 미서명 산출물을 배포하지 않도록 중단합니다.
