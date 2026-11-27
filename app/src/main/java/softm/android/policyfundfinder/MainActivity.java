@@ -33,6 +33,7 @@ import android.widget.Toast;
 import org.json.JSONObject;
 
 import java.io.OutputStream;
+import softm.hannun.review.HannunInAppReviewManager;
 import softm.hannun.update.HannunInAppUpdateManager;
 
 public class MainActivity extends Activity {
@@ -51,11 +52,13 @@ public class MainActivity extends Activity {
     private PendingDownload pendingDownload;
     private CommonNativeAds ads;
     private HannunInAppUpdateManager appUpdater;
+    private HannunInAppReviewManager appReviewer;
 
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
         appUpdater = new HannunInAppUpdateManager(this, null);
+        appReviewer = new HannunInAppReviewManager(this);
         getWindow().setStatusBarColor(0xff087d6b);
         getWindow().setNavigationBarColor(Color.WHITE);
 
@@ -457,6 +460,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        appReviewer.onPause();
         appUpdater.onPause();
         web.onPause();
         super.onPause();
@@ -466,11 +470,13 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         appUpdater.onResume();
+        appReviewer.onResume();
         web.onResume();
     }
 
     @Override
     protected void onDestroy() {
+        appReviewer.destroy();
         appUpdater.destroy();
         if (ads != null) ads.destroy();
         if (fileChooserCallback != null) fileChooserCallback.onReceiveValue(null);
